@@ -8,6 +8,9 @@
 <meta property="og:title" content="Fried Chiko Bakırköy — Çıtır tavuk & smash burger">
 <meta property="og:description" content="Dışı çıtır, içi sulu. Soslarımız kendi mutfağımızdan. Bakırköy Meydan'ın tavukçusu.">
 <meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://friedchiko.sirensonscreenn.workers.dev/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,10 +145,24 @@ nav .btn{font-size:20px;min-height:44px;padding:8px 14px;box-shadow:3px 3px 0 va
 .bill-foot{display:flex;justify-content:center;margin-top:34px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 
-/* galeri — fotoğraflar gelince açılır */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.gal figure{margin:0;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;border:3px solid var(--rule)}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* fotoğraflar: krem karta basılmış gibi — beyaz zemin kâğıda karışır */
+.frame{border-radius:999px 999px 8px 8px;overflow:hidden;border:3px double var(--rule);background:var(--card);padding:6px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:999px 999px 4px 4px;mix-blend-mode:multiply;filter:contrast(1.04) saturate(1.06)}
+
+/* menüden seçmeler */
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.pk article{display:flex;flex-direction:column;gap:8px}
+.pk .frame{aspect-ratio:4/5}
+.pk h3{font:30px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-top:8px}
+.pk p{margin:0;color:var(--muted);font-size:15px}
+.pk a{align-self:flex-start;font:21px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--red);text-decoration:none;padding:10px 0;margin-top:auto}
+.pk a:hover,.pk a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){.pk{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+
+/* galeri */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.gal .frame{margin:0;aspect-ratio:3/4}
+.gal-foot{margin-top:28px}
 @media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* soslar — siyah kâğıda baskı */
@@ -251,7 +268,7 @@ footer a{color:#f3e7d2}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Fried Chiko ana sayfa">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fbf2e2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#cf1f26" stroke-width="3"/><use href="#rooster" x="18" y="18" width="64" height="64" color="#cf1f26"/></svg>
-      <span>Fried Chiko</span>
+      <span lang="en">Fried Chiko</span>
     </a>
     <div class="links">
       <a href="#menu">Menü</a><a href="#hakkimizda">Hakkımızda</a><a href="#soslar">Soslar</a><a href="#sss">SSS</a><a href="#konum">Konum</a>
@@ -343,7 +360,15 @@ footer a{color:#f3e7d2}
   <div class="track"><span>FRIED CHICKEN ★ SMASH BURGER ★ BAKIRKÖY ★ DIŞI ÇITIR, İÇİ SULU ★ SOSLAR BİZİM MUTFAKTA ★&nbsp;</span><span>FRIED CHICKEN ★ SMASH BURGER ★ BAKIRKÖY ★ DIŞI ÇITIR, İÇİ SULU ★ SOSLAR BİZİM MUTFAKTA ★&nbsp;</span></div>
 </div>
 
-<section class="band about" id="hakkimizda" aria-labelledby="ab-h">
+<section class="band" id="secmeler" aria-labelledby="pk-h">
+  <div class="wrap">
+    <span class="eyebrow">Menüden seçmeler</span>
+    <h2 id="pk-h">Önce gözle ye.</h2>
+    <div class="pk" id="picks"></div>
+  </div>
+</section>
+
+<section class="band about" id="hakkimizda" aria-labelledby="ab-h" style="padding-top:0">
   <div class="wrap">
     <div>
       <span class="eyebrow">Hakkımızda</span>
@@ -352,7 +377,7 @@ footer a{color:#f3e7d2}
       <p class="quip">“Kalori hesabı yapanlar bu kısmı sessizce geçebilir. Kalanlarla akşam buradayız.”</p>
     </div>
     <div class="label">
-      <h3>Chiko usulü</h3>
+      <h3><span lang="en">Chiko</span> usulü</h3>
       <ul>
         <li>Özel baharat karışımı</li>
         <li>Kendine has çıtır kaplama</li>
@@ -379,8 +404,9 @@ footer a{color:#f3e7d2}
 <section class="band" id="galeri" aria-labelledby="gl-h" hidden>
   <div class="wrap">
     <span class="eyebrow">Instagram'dan</span>
-    <h2 id="gl-h">@friedchiko.bakirkoy</h2>
+    <h2 id="gl-h">Dükkândan kareler.</h2>
     <div class="gal" id="gal"></div>
+    <div class="gal-foot"><a class="btn" href="https://www.instagram.com/friedchiko.bakirkoy/" style="--bc:var(--ink);color:var(--ink)">Instagram'da takip et</a></div>
   </div>
 </section>
 
@@ -449,7 +475,7 @@ footer a{color:#f3e7d2}
   <div class="wrap">
     <div class="fb">
       <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
-      <div><b>Fried Chiko</b><em>Fried Chicken &amp; Smash Burger | Bakırköy</em></div>
+      <div><b lang="en">Fried Chiko</b><em>Fried Chicken &amp; Smash Burger | Bakırköy</em></div>
     </div>
     <span><a href="https://www.instagram.com/friedchiko.bakirkoy/">Instagram</a> · <a href="#" id="cookie-settings">Çerez tercihleri</a></span>
   </div>
@@ -464,8 +490,23 @@ footer a{color:#f3e7d2}
 
 <script>
 {
-  // Fotoğraflar gelince img/ klasörüne koyup yolları yazmak yeterli.
-  const PHOTOS = { hero: '', gallery: [] };
+  // Fotoğraflar img/ klasöründe. Yenisi gelince dosyayı koyup yolu burada değiştirmek yeterli.
+  const PHOTOS = {
+    hero: 'img/hero.jpg',
+    gallery: [
+      { src: 'img/g-dukkan.jpg', alt: 'Fried Chiko Bakırköy dükkânı ve önündeki masalar', pos: '50% 30%' },
+      { src: 'img/g-yilbasi.jpg', alt: 'Noel Baba elinde soğan halkalı çıtır tavuk burger', pos: '50% 40%' },
+      { src: 'img/g-paket.jpg', alt: 'Fried Chiko logolu kraft paket', pos: '50% 35%' },
+      { src: 'img/g-menu.jpg', alt: 'Kemerli vitrin çizimi içinde tavuk burger, tenders ve soğan halkası', pos: '50% 50%' }
+    ]
+  };
+  const ORDER = 'https://tgoyemek.com/restoranlar/481700';
+  const PICKS = [
+    ["Chiko Box", "Burger, 2 tenders, soğan halkası, mozzarella sticks, patates ve içecek bir arada.", "img/box.jpg", "Chiko Box: çıtır tavuk burger, tenders, soğan halkası, patates ve kola"],
+    ["Chiko Tenders", "6 adet çıtır tenders, patates kızartması ve içecek.", "img/tenders.jpg", "Tabakta çıtır tavuk tenders ve sos"],
+    ["Chicken burger", "125 gr Chiko tavuğu, dokuz farklı tarifle.", "img/chicken.jpg", "Soslu çıtır tavuk burger"],
+    ["Smash burger", "120 gr smash dana köfte, yedi farklı tarifle.", "img/smash.jpg", "Cheddarlı smash burger"]
+  ];
 
   // Menü — Trendyol Yemek menüsünden (30.11.2026). Fiyat yok; platformlara göre değişiyor.
   const MENU = [
@@ -512,17 +553,23 @@ footer a{color:#f3e7d2}
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById('cols').innerHTML = MENU.map(col => '<div>' + col.map(([cat, note, items]) =>
-    `<div class="cat"><h3>${esc(cat)}</h3><p class="note">${esc(note)}</p>` +
+    `<div class="cat"><h3${/chicken/i.test(cat) ? ' lang="en"' : ''}>${esc(cat)}</h3><p class="note">${esc(note)}</p>` +
     items.map(([n, q, d, t]) => `<div class="item"><b>${esc(n)}${t ? `<span class="tag">${esc(t)}</span>` : ''}</b><span class="dots"></span><span class="q">${esc(q)}</span>${d ? `<p>${esc(d)}</p>` : ''}</div>`).join('') +
     '</div>').join('') + '</div>').join('');
   document.getElementById('jars').innerHTML = SAUCES.map(([n, d, c]) => `<div class="jar"><i style="background:${c}"></i><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
   document.getElementById('stamps').innerHTML = STAMPS.map((s, i) => `<span class="stamp ink" style="--r:${[-2, 1.5, -1, 2.5, -2.5][i % 5]}deg">${esc(s)}</span>`).join('');
 
+  document.getElementById('picks').innerHTML = PICKS.map(([n, d, img, alt]) =>
+    `<article><div class="frame"><img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" width="560" height="700"></div><h3 lang="en">${esc(n)}</h3><p>${esc(d)}</p><a class="js-order" href="${ORDER}" data-channel="trendyol">Trendyol'da sipariş ver →</a></article>`).join('');
+
+  // Kemerdeki çizim, fotoğraf yüklenince fotoğrafla değişir; yüklenmezse çizim kalır.
   if (PHOTOS.hero) {
-    document.getElementById('art').innerHTML = `<image href="${esc(PHOTOS.hero)}" x="52" y="46" width="296" height="384" preserveAspectRatio="xMidYMid slice" clip-path="url(#archClip)"/>`;
+    const probe = new Image();
+    probe.onload = () => { document.getElementById('art').innerHTML = `<image href="${esc(PHOTOS.hero)}" x="52" y="46" width="296" height="384" preserveAspectRatio="xMidYMid slice" clip-path="url(#archClip)"/>`; };
+    probe.src = PHOTOS.hero;
   }
   if (PHOTOS.gallery.length) {
-    document.getElementById('gal').innerHTML = PHOTOS.gallery.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></figure>`).join('');
+    document.getElementById('gal').innerHTML = PHOTOS.gallery.map(p => `<figure class="frame"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" style="object-position:${esc(p.pos || '50% 50%')}"></figure>`).join('');
     document.getElementById('galeri').hidden = false;
   }
 
