@@ -589,10 +589,53 @@ footer a{color:#f3e7d2}
   const saved = store.get();
   if (saved === 'yes') loadPixel(); else if (!saved) consent.style.display = 'block';
 
-  // Her sipariş tıklaması Meta'da dönüşüm olayı olur.
-  document.querySelectorAll('.js-order').forEach(a => a.addEventListener('click', () => {
-    if (window.fbq) fbq('trackCustom', 'OrderClick', { channel: a.dataset.channel });
+  // Trendyol'un çalışma saatleri (İstanbul saati). Kapalıyken Trendyol tıklaması Meta'ya sipariş olayı olarak gitmez.
+  const HOURS = { open: '11:00', close: '23:30' };
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const minutesNow = () => {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const part = k => Number(parts.find(x => x.type === k).value);
+    return part('hour') * 60 + part('minute');
+  };
+  const isOpen = () => {
+    const n = minutesNow(), o = toMin(HOURS.open), c = toMin(HOURS.close);
+    return c > o ? (n >= o && n < c) : (n >= o || n < c);
+  };
+
+  // Meta olayları: Trendyol butonu = InitiateCheckout (yalnız açık saatte), WhatsApp ve telefon = Contact,
+  // yol tarifi = FindLocation. OrderClick her tıklamada raporlama için ayrıca gider.
+  const track = (name, params, custom) => { if (window.fbq) fbq(custom ? 'trackCustom' : 'track', name, params || {}); };
+  document.querySelectorAll('.js-order').forEach(a => a.addEventListener('click', e => {
+    if (!window.fbq) return;
+    const ch = a.dataset.channel, open = isOpen();
+    track('OrderClick', { channel: ch, open }, true);
+    if (ch === 'trendyol') track(open ? 'InitiateCheckout' : 'ClosedClick', { content_name: 'Trendyol Yemek' }, !open);
+    else if (ch === 'whatsapp' || ch === 'phone') track('Contact', { content_name: ch });
+    else if (ch === 'maps') track('FindLocation');
+    // Olay gitmeden sayfa değişmesin: aynı sekmede açılan web linklerinde kısa bekleme.
+    if (/^https?:/.test(a.href) && a.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      setTimeout(() => { location.href = a.href; }, 250);
+    }
   }));
+
+  // Menü listesi ekrana girince bir kez ViewContent (uzun listede oran değil giriş anı ölçülür).
+  const menuList = document.getElementById('cols') || document.getElementById('menu');
+  if (menuList && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(list => {
+      if (window.fbq && list.some(x => x.isIntersecting)) { track('ViewContent', { content_name: 'Menü' }); io.disconnect(); }
+    }, { rootMargin: '0px 0px -25% 0px' });
+    io.observe(menuList);
+  }
+
+  // Cloudflare Web Analytics: çerez kullanmaz, çerez onayından bağımsız sayar. Token Cloudflare panelinden gelir.
+  const CF_TOKEN = '';
+  if (CF_TOKEN) {
+    const b = document.createElement('script');
+    b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.head.appendChild(b);
+  }
 }
 </script>
 </body>

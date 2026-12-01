@@ -26,7 +26,19 @@ Hepsi `index.html` dosyasının en altındaki `<script>` bölümünde:
   };
   ```
   `hero` giriş bölümündeki kemerli vitrinin içine girer. `gallery` doluysa Instagram galerisi kendiliğinden açılır.
-- **Meta Pixel:** reklam hesabı açılınca `PIXEL_ID` alanına pixel numarasını yaz. Pixel yalnızca ziyaretçi çerez onayı verirse yüklenir (KVKK). Sipariş butonlarına her tıklama Meta'ya `OrderClick` olayı olarak gider; `channel` değeri `trendyol`, `whatsapp`, `phone` veya `maps` olur.
+- **Meta Pixel:** reklam hesabı açılınca `PIXEL_ID` alanına pixel numarasını yaz. Pixel yalnızca ziyaretçi çerez onayı verirse yüklenir (KVKK). Butonlar şu olayları gönderir:
+
+  | Buton | Meta olayı | Not |
+  |---|---|---|
+  | Trendyol (açık saatte) | `InitiateCheckout` | Satış kampanyasının optimize ettiği olay |
+  | Trendyol (kapalı saatte) | `ClosedClick` (özel) | Sipariş sayılmaz |
+  | WhatsApp, telefon | `Contact` | |
+  | Yol tarifi | `FindLocation` | |
+  | Hepsi | `OrderClick` (özel, `channel` + `open`) | Raporlama için |
+  | Menü bölümü ekrana gelince | `ViewContent` | Sayfa başına bir kez |
+
+- **Çalışma saatleri:** `HOURS` (Trendyol saatleri, İstanbul saati). Kapanış değişirse yalnızca burası güncellenir; `00:00` da çalışır.
+- **Cloudflare Web Analytics:** Cloudflare panelinde Web Analytics → site ekle → çıkan token'ı `CF_TOKEN` alanına yaz. Çerez kullanmaz, onay gerektirmez.
 
 ## Yayın (Cloudflare Pages)
 
