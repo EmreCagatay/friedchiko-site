@@ -36,7 +36,7 @@ VOICE: Bakırköy Meydan'ın esprili, iştahlı, mahalleli tavukçusu — sokak 
 IDEA: eski bir matbaada iki-üç renk basılmış dükkân afişi, yemek listesi ve bilet
 PICTURE: kemerli vitrinde çizim — güneş ışınları önünde çıtır tavuk burger, kareli sepette tenders, soğan halkası, sos; köşede kırmızı mühürlü horoz
 COLOUR and TYPE: yalnız marka renkleri — ana renk logo kırmızısı (zeminler; bantlar ve kartlar bir iki ton koyu), yazı krem, vurgu ve çerçeveler hardal, baskı gölgesi koyu kırmızı; bordo, lacivert ve kahverengi yok; Bebas Neue + Playfair Display + Libre Franklin + Caveat
-LAYOUT: kırmızı afiş hero, hardal letterpress bant, krem-hardal seçmeler bölümü, kırmızı bölümler, krem vitrin camında fotoğraf ve çizim, koyu sos bandı, bilet kartlı iletişim
+LAYOUT: kırmızı afiş hero, hardal letterpress bant, kırmızı bölümler arasında krem-hardal kâğıt (yemek listesi kartı, soslar, SSS; alanın ~%35'i), krem vitrin camında fotoğraf ve çizim, koyu sos bandı, bilet kartlı iletişim
 */
 :root{color-scheme:dark;
 --red:#cf1f26;--deep:#7d1016;--mus:#f2b72c;--cream:#fbf2e2;--card:#f7eedb;
@@ -251,12 +251,25 @@ mask:linear-gradient(#000 0 0) top/100% calc(100% - 16px) no-repeat,radial-gradi
 .pk .frame,.gal .frame{box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 1px var(--mus)}
 .label{box-shadow:13px 13px 0 -1px var(--bg),13px 13px 0 1px var(--mus)}
 .track i{font-style:normal;color:var(--mus)}
-/* yemek listesi: köşe süsleri, arkada koyu kırmızı gölge */
-.bill{box-shadow:16px 16px 0 var(--deep);background:
-linear-gradient(var(--mus) 0 0) left 16px top 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) left 16px top 16px/3px 36px no-repeat,
-linear-gradient(var(--mus) 0 0) right 16px top 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) right 16px top 16px/3px 36px no-repeat,
-linear-gradient(var(--mus) 0 0) left 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) left 16px bottom 16px/3px 36px no-repeat,
-linear-gradient(var(--mus) 0 0) right 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) right 16px bottom 16px/3px 36px no-repeat,var(--sheet)}
+/* krem-hardal kâğıt: yemek listesi kartı, soslar, SSS — kırmızı mürekkep (sayfanın ~%35'i) */
+.paper,.bill{--sec:#f6d896}
+.paper{background:var(--sec);color:var(--deep)}
+.paper .eyebrow,.bill .orn,.bill .sub em,.bill .cat h3{color:var(--red)}
+.paper h2,.bill h2{color:var(--red);text-shadow:3px 3px 0 var(--deep)}
+.bill{color:var(--deep);border-color:var(--red);outline-color:var(--cream);box-shadow:16px 16px 0 var(--deep);background:linear-gradient(var(--red) 0 0) left 16px top 16px/36px 3px no-repeat,linear-gradient(var(--red) 0 0) left 16px top 16px/3px 36px no-repeat,linear-gradient(var(--red) 0 0) right 16px top 16px/36px 3px no-repeat,linear-gradient(var(--red) 0 0) right 16px top 16px/3px 36px no-repeat,linear-gradient(var(--red) 0 0) left 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--red) 0 0) left 16px bottom 16px/3px 36px no-repeat,linear-gradient(var(--red) 0 0) right 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--red) 0 0) right 16px bottom 16px/3px 36px no-repeat,var(--sec)}
+.bill .orn::before,.bill .orn::after{border-top-color:var(--red)}
+.bill .cat h3::after{border-top-color:rgba(207,31,38,.45)}
+.bill-head p,.bill .cat .note,.bill .item p,.paper details p,.paper .jar span{color:#a0242b}
+.bill .dots{border-bottom-color:var(--deep);opacity:.3}
+.bill .q{color:var(--deep)}
+.bill .tag{background:var(--red);color:var(--cream)}
+.bill .b-mus{background:var(--red);color:var(--cream);--bc:var(--red)}
+.paper .jar{background:var(--cream);border-color:var(--red)}
+.paper .jar::before{background:var(--red);border-color:var(--deep)}
+.paper .jar i{border-color:var(--red);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 11px var(--red)}
+.paper details{background:var(--cream);border-color:rgba(207,31,38,.45)}
+.paper summary::after{color:var(--red)}
+.paper details[open]{border-color:var(--red);box-shadow:inset 5px 0 0 var(--red),4px 4px 0 var(--deep)}
 @media(max-width:760px){.bill{box-shadow:8px 8px 0 var(--deep)}}
 /* soslar: krem kapaklı kavanoz, hardal yarım ton */
 .jars{row-gap:30px}
@@ -277,13 +290,6 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
 .tape::after{opacity:.4;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .49 0 0 0 0 .06 0 0 0 0 .09 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .track span{font-size:38px;letter-spacing:.04em;padding:18px 0;filter:url(#ink);text-shadow:0 1px 0 rgba(255,241,205,.75),2.5px 2px 0 rgba(207,31,38,.55)}
 .track i{color:var(--red)}
-/* menüden seçmeler: krem-hardal kâğıt, kırmızı mürekkep */
-#secmeler{--sec:#f6d896;background:var(--sec);color:var(--deep)}
-#secmeler .eyebrow{color:var(--red)}
-#secmeler h2{color:var(--red);text-shadow:3px 3px 0 var(--deep)}
-#secmeler .pk p{color:#a0242b}
-#secmeler .pk a{color:var(--deep)}
-#secmeler .frame{border-color:var(--red);box-shadow:8px 8px 0 -1px var(--sec),8px 8px 0 1px var(--red)}
 </style>
 </head>
 <body>
@@ -439,7 +445,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   </div>
 </section>
 
-<section class="band about" id="hakkimizda" aria-labelledby="ab-h">
+<section class="band about" id="hakkimizda" aria-labelledby="ab-h" style="padding-top:0">
   <div class="wrap">
     <div>
       <span class="eyebrow">Hakkımızda</span>
@@ -481,7 +487,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   </div>
 </section>
 
-<section class="band dark" id="soslar" aria-labelledby="ss-h">
+<section class="band paper" id="soslar" aria-labelledby="ss-h">
   <div class="wrap">
     <span class="eyebrow">İmza soslar</span>
     <h2 id="ss-h">Hazır kova değil, bizim tarif.</h2>
@@ -505,7 +511,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   </div>
 </section>
 
-<section class="band faq" id="sss" aria-labelledby="fq-h" style="padding-top:0">
+<section class="band faq paper" id="sss" aria-labelledby="fq-h">
   <div class="wrap">
     <span class="eyebrow">Sıkça sorulanlar</span>
     <h2 id="fq-h">Aklına takılan varsa.</h2>
