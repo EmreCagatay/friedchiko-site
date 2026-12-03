@@ -13,7 +13,7 @@ Tek sayfalık, derleme gerektirmeyen statik site. Cloudflare Pages üzerinden ya
 
 ## Renkler
 
-Yalnız marka renkleri. Ana renk logo kırmızısı (`#cf1f26`, sayfa zemini); üst menü, soslar ve konum bir ton koyu (`#c41d24`), kartlar `#b81a21`, kayan bant ve alt bilgi `#ad171e`. Yazı krem (`#fbf2e2`, ikincil yazı `#ffe7dc`); vurgular ve çerçeveler hardal (`#f2b72c`); buton ve başlıklardaki baskı gölgesi koyu kırmızı (`#7d1016`). Fotoğraflar ve kemerdeki çizim krem kartta. Derinlik için krem ve hardal detaylar: tepede krem-kırmızı tente, kabartmalı büyük başlıklar, fotoğraf kemerleri ve kutularda kaymış hardal çerçeve, hero ve sos/konum bantlarında hafif hardal ışın ve yarım ton nokta, krem kapaklı sos kavanozları. Bordo, lacivert ve kahverengi yok. Değişkenler `index.html` içinde `:root` bölümünde.
+Yalnız marka renkleri. Ana renk logo kırmızısı (`#cf1f26`, sayfa zemini); üst menü, soslar ve konum bir ton koyu (`#c41d24`), kartlar `#b81a21`, kayan bant ve alt bilgi `#ad171e`. Yazı krem (`#fbf2e2`, ikincil yazı `#ffe7dc`); vurgular ve çerçeveler hardal (`#f2b72c`); buton ve başlıklardaki baskı gölgesi koyu kırmızı (`#7d1016`). Fotoğraflar ve kemerdeki çizim krem kartta. Derinlik için krem ve hardal detaylar: tepede krem-kırmızı tente, kabartmalı büyük başlıklar, fotoğraf kemerleri ve kutularda kaymış hardal çerçeve, hero ve sos/konum bantlarında hafif hardal ışın ve yarım ton nokta, krem kapaklı sos kavanozları. "Menüden seçmeler" bölümü krem-hardal karışımı zeminde (`#f6d896`), kırmızı yazıyla; kayan bant hardal kâğıda koyu kırmızı ahşap harf baskısı gibi (mürekkep aşınması, kabartma, kayık kırmızı, yarım ton). Bordo, lacivert ve kahverengi yok. Değişkenler `index.html` içinde `:root` bölümünde.
 
 ## Sık yapılacak değişiklikler
 
