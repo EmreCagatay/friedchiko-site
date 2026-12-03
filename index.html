@@ -297,6 +297,12 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
 .paper .pk p{color:#a0242b}
 .paper .pk a{color:var(--deep)}
 .paper .frame{border-color:var(--red);box-shadow:8px 8px 0 -1px var(--sec),8px 8px 0 1px var(--red)}
+/* başlığın arkasında menüdeki gibi yarı saydam hardal ışınlar; yavaşça döner, elips maske sabit kalır */
+.hl{position:relative;width:fit-content;max-width:100%}
+.hl .rays{position:absolute;left:50%;top:50%;width:780px;height:460px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 100%);mask:radial-gradient(closest-side,#000 20%,transparent 100%)}
+.hl .rays i{position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;background:repeating-conic-gradient(from -4deg,rgba(242,183,44,.3) 0 6deg,transparent 6deg 15deg);animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:880px){.hl .rays{width:560px;height:340px}}
 </style>
 </head>
 <body>
@@ -350,7 +356,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   <div class="wrap">
     <div>
       <span class="kicker">Bakırköy · İstanbul · ★ 4,8 Google</span>
-      <h1 class="ink"><span>Çıtır tavuk.</span><span class="m">Smash burger.</span></h1>
+      <div class="hl"><div class="rays" aria-hidden="true"><i></i></div><h1 class="ink"><span>Çıtır tavuk.</span><span class="m">Smash burger.</span></h1></div>
       <p class="lede">Dışı çıtır, içi sulu. Soslarımız kendi mutfağımızdan, porsiyonlarımız doyuracak kadar. <em>Bakırköy Meydan'ın tavukçusu.</em></p>
       <div class="cta">
         <a class="btn b-mus js-order" href="https://tgoyemek.com/restoranlar/481700" data-channel="trendyol">Trendyol'dan sipariş ver</a>
