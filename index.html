@@ -227,6 +227,47 @@ footer a{color:var(--cream)}
 .consent .row{display:flex;gap:12px;flex-wrap:wrap}
 .consent .btn{font-size:20px;min-height:44px;padding:8px 16px}
 @media(min-width:861px){.consent{bottom:20px;left:20px;right:auto;max-width:440px;margin:0}}
+/* derinlik: krem ve hardal detaylar */
+h2{text-shadow:3px 3px 0 var(--deep)}
+.eyebrow::before{content:"✦";font-style:normal;margin-right:8px}
+/* dükkân tentesi: krem-kırmızı şerit, dalgalı alt kenar */
+.aw{position:relative;z-index:3;filter:drop-shadow(0 6px 5px rgba(60,8,10,.35))}
+.awning{height:36px;border-top:3px solid var(--mus);background:repeating-linear-gradient(90deg,var(--cream) 0 32px,var(--red) 32px 64px);
+-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 16px) no-repeat,radial-gradient(circle 16px at 50% 0,#000 97%,#0000 100%) bottom left/32px 16px repeat-x;
+mask:linear-gradient(#000 0 0) top/100% calc(100% - 16px) no-repeat,radial-gradient(circle 16px at 50% 0,#000 97%,#0000 100%) bottom left/32px 16px repeat-x}
+/* hero: kartın arkasında hardal ışınlar, altta krem yarım ton */
+.hero{position:relative;isolation:isolate;--sx:76%;--sy:50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from -4deg at var(--sx) var(--sy),rgba(242,183,44,.12) 0 7deg,transparent 7deg 16deg);-webkit-mask:radial-gradient(circle at var(--sx) var(--sy),#000 18%,transparent 62%);mask:radial-gradient(circle at var(--sx) var(--sy),#000 18%,transparent 62%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:42%;z-index:-1;pointer-events:none;background:radial-gradient(rgba(251,242,226,.17) 1.3px,transparent 1.9px) 0 0/11px 11px;-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)}
+@media(max-width:880px){.hero{--sx:50%;--sy:78%}}
+/* kabartmalı başlıklar: krem ya da hardal katman + koyu kırmızı gölge */
+.hero h1 span:first-child{text-shadow:3px 3px 0 var(--mus),6px 6px 0 var(--deep)}
+.hero h1 .m{text-shadow:3px 3px 0 var(--cream),6px 6px 0 var(--deep)}
+.visit h2{text-shadow:3px 3px 0 var(--mus),6px 6px 0 var(--deep)}
+.score{text-shadow:4px 4px 0 var(--cream),8px 8px 0 var(--deep)}
+/* kartta hardal bant parçası */
+.card::before{content:"";position:absolute;z-index:2;top:-15px;left:50%;width:128px;height:32px;margin-left:-64px;transform:rotate(-4deg);background:rgba(242,183,44,.92);box-shadow:0 2px 5px rgba(60,8,10,.28)}
+/* kayık baskı: hardal çerçeve bir kaç piksel kaymış */
+.pk .frame,.gal .frame{box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 1px var(--mus)}
+.label{box-shadow:13px 13px 0 -1px var(--bg),13px 13px 0 1px var(--mus)}
+.track i{font-style:normal;color:var(--mus)}
+/* yemek listesi: köşe süsleri, arkada koyu kırmızı gölge */
+.bill{box-shadow:16px 16px 0 var(--deep);background:
+linear-gradient(var(--mus) 0 0) left 16px top 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) left 16px top 16px/3px 36px no-repeat,
+linear-gradient(var(--mus) 0 0) right 16px top 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) right 16px top 16px/3px 36px no-repeat,
+linear-gradient(var(--mus) 0 0) left 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) left 16px bottom 16px/3px 36px no-repeat,
+linear-gradient(var(--mus) 0 0) right 16px bottom 16px/36px 3px no-repeat,linear-gradient(var(--mus) 0 0) right 16px bottom 16px/3px 36px no-repeat,var(--sheet)}
+@media(max-width:760px){.bill{box-shadow:8px 8px 0 var(--deep)}}
+/* soslar: krem kapaklı kavanoz, hardal yarım ton */
+.jars{row-gap:30px}
+.jar{position:relative;box-shadow:5px 5px 0 var(--deep)}
+.jar::before{content:"";position:absolute;top:-11px;left:50%;width:42%;height:14px;margin-left:-21%;background:var(--cream);border:2px solid var(--mus);border-radius:5px 5px 2px 2px;box-shadow:0 2px 0 var(--deep)}
+.dark,.visit{position:relative;isolation:isolate}
+.dark::before,.visit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(242,183,44,.22) 1.3px,transparent 1.9px) 0 0/12px 12px;-webkit-mask:linear-gradient(150deg,#000,transparent 42%);mask:linear-gradient(150deg,#000,transparent 42%)}
+.visit::before{-webkit-mask:linear-gradient(330deg,#000,transparent 42%);mask:linear-gradient(330deg,#000,transparent 42%)}
+/* sss: açılan soruda hardal kenar */
+details{box-shadow:4px 4px 0 var(--deep)}
+details[open]{border-color:var(--mus);box-shadow:inset 5px 0 0 var(--mus),4px 4px 0 var(--deep)}
 </style>
 </head>
 <body>
@@ -275,6 +316,7 @@ footer a{color:var(--cream)}
   </div>
 </nav>
 
+<div class="aw" aria-hidden="true"><div class="awning"></div></div>
 <header class="hero" id="top">
   <div class="wrap">
     <div>
@@ -370,7 +412,7 @@ footer a{color:var(--cream)}
 </header>
 
 <div class="tape" aria-hidden="true">
-  <div class="track"><span>FRIED CHICKEN ★ SMASH BURGER ★ BAKIRKÖY ★ DIŞI ÇITIR, İÇİ SULU ★ SOSLAR BİZİM MUTFAKTA ★&nbsp;</span><span>FRIED CHICKEN ★ SMASH BURGER ★ BAKIRKÖY ★ DIŞI ÇITIR, İÇİ SULU ★ SOSLAR BİZİM MUTFAKTA ★&nbsp;</span></div>
+  <div class="track"><span>FRIED CHICKEN <i>★</i> SMASH BURGER <i>★</i> BAKIRKÖY <i>★</i> DIŞI ÇITIR, İÇİ SULU <i>★</i> SOSLAR BİZİM MUTFAKTA <i>★</i>&nbsp;</span><span>FRIED CHICKEN <i>★</i> SMASH BURGER <i>★</i> BAKIRKÖY <i>★</i> DIŞI ÇITIR, İÇİ SULU <i>★</i> SOSLAR BİZİM MUTFAKTA <i>★</i>&nbsp;</span></div>
 </div>
 
 <section class="band" id="secmeler" aria-labelledby="pk-h">
