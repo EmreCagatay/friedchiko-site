@@ -35,8 +35,8 @@
 VOICE: Bakırköy Meydan'ın esprili, iştahlı, mahalleli tavukçusu — sokak afişi sesi
 IDEA: eski bir matbaada iki-üç renk basılmış dükkân afişi, yemek listesi ve bilet
 PICTURE: kemerli vitrinde çizim — güneş ışınları önünde çıtır tavuk burger, kareli sepette tenders, soğan halkası, sos; köşede kırmızı mühürlü horoz
-COLOUR and TYPE: yalnız marka renkleri — ana renk logo kırmızısı (zeminler; bantlar ve kartlar bir iki ton koyu), yazı krem, vurgu ve çerçeveler hardal, baskı gölgesi koyu kırmızı; bordo, lacivert ve kahverengi yok; Bebas Neue + Playfair Display + Libre Franklin + Caveat
-LAYOUT: kırmızı afiş hero, hardal letterpress bant, kırmızı bölümler arasında krem-hardal kâğıt (yemek listesi kartı, soslar, SSS; alanın ~%35'i), krem vitrin camında fotoğraf ve çizim, koyu sos bandı, bilet kartlı iletişim
+COLOUR and TYPE: yalnız marka renkleri — ana renk logo kırmızısı (zeminler; bantlar ve kartlar bir iki ton koyu), yazı krem, vurgu ve çerçeveler hardal, baskı gölgesi koyu kırmızı; bordo, lacivert ve kahverengi yok (sos kavanozlarındaki sos renkleri ürün bilgisi, istisna); Bebas Neue + Playfair Display + Libre Franklin + Caveat
+LAYOUT: kırmızı afiş hero, hardal letterpress bant, kırmızı bölümler arasında krem-hardal kâğıt (menüden seçmeler, yemek listesi kartı, soslar, SSS), krem vitrin camında fotoğraf ve çizim, koyu sos bandı, bilet kartlı iletişim
 */
 :root{color-scheme:dark;
 --red:#cf1f26;--deep:#7d1016;--mus:#f2b72c;--cream:#fbf2e2;--card:#f7eedb;
@@ -290,6 +290,13 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
 .tape::after{opacity:.4;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .49 0 0 0 0 .06 0 0 0 0 .09 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .track span{font-size:38px;letter-spacing:.04em;padding:18px 0;filter:url(#ink);text-shadow:0 1px 0 rgba(255,241,205,.75),2.5px 2px 0 rgba(207,31,38,.55)}
 .track i{color:var(--red)}
+/* soslar: kapak ve sos lekesi sosun kendi renginde */
+#jars .jar::before{background:var(--lid,var(--s));border-color:var(--deep)}
+#jars .jar i{width:46px;height:42px;margin:2px auto 12px;border:2.5px solid var(--deep);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;box-shadow:inset 5px 4px 0 -1px rgba(255,255,255,.42),inset -4px -5px 0 rgba(60,8,10,.14),2px 3px 0 var(--deep)}
+/* menüden seçmeler de krem-hardal kâğıt */
+.paper .pk p{color:#a0242b}
+.paper .pk a{color:var(--deep)}
+.paper .frame{border-color:var(--red);box-shadow:8px 8px 0 -1px var(--sec),8px 8px 0 1px var(--red)}
 </style>
 </head>
 <body>
@@ -437,7 +444,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   <div class="track"><span>FRIED CHICKEN <i>★</i> SMASH BURGER <i>★</i> BAKIRKÖY <i>★</i> DIŞI ÇITIR, İÇİ SULU <i>★</i> SOSLAR BİZİM MUTFAKTA <i>★</i>&nbsp;</span><span>FRIED CHICKEN <i>★</i> SMASH BURGER <i>★</i> BAKIRKÖY <i>★</i> DIŞI ÇITIR, İÇİ SULU <i>★</i> SOSLAR BİZİM MUTFAKTA <i>★</i>&nbsp;</span></div>
 </div>
 
-<section class="band" id="secmeler" aria-labelledby="pk-h">
+<section class="band paper" id="secmeler" aria-labelledby="pk-h">
   <div class="wrap">
     <span class="eyebrow">Menüden seçmeler</span>
     <h2 id="pk-h">Önce gözle ye.</h2>
@@ -445,7 +452,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
   </div>
 </section>
 
-<section class="band about" id="hakkimizda" aria-labelledby="ab-h" style="padding-top:0">
+<section class="band about" id="hakkimizda" aria-labelledby="ab-h">
   <div class="wrap">
     <div>
       <span class="eyebrow">Hakkımızda</span>
@@ -625,7 +632,8 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
       ]]
     ]
   ];
-  const SAUCES = [["Ballı Hardal","Tatlı, hafif keskin"],["Trüflü Mayonez","Mantar aromalı, kremamsı"],["Ranch","Otlu ve serin"],["Pesto Mayo","Fesleğenli, hafif"],["Buffalo","Ekşi-acı klasik"],["Peri Blaze","Acılı mayonez, ekstra baharat"],["BBQ","İsli ve tatlı"],["Ketçap & Mayonez","Klasikler, her zaman"]];
+  // [ad, açıklama, sos rengi (kapak), leke dokusu] — sos renkleri ürün bilgisi, tema rengi değil
+  const SAUCES = [["Ballı Hardal", "Tatlı, hafif keskin", "#e2a21f", ""], ["Trüflü Mayonez", "Mantar aromalı, kremamsı", "#e6d6b2", "radial-gradient(circle at 32% 38%,#4a3426 0 1.7px,transparent 2.2px),radial-gradient(circle at 64% 56%,#4a3426 0 1.5px,transparent 2.0px),radial-gradient(circle at 46% 74%,#4a3426 0 1.3px,transparent 1.8px),radial-gradient(circle at 70% 30%,#4a3426 0 1.2px,transparent 1.7px),radial-gradient(circle at 24% 62%,#4a3426 0 1.1px,transparent 1.6px)"], ["Ranch", "Otlu ve serin", "#f4f0e3", "radial-gradient(circle at 32% 38%,#4f7f35 0 1.7px,transparent 2.2px),radial-gradient(circle at 64% 56%,#4f7f35 0 1.5px,transparent 2.0px),radial-gradient(circle at 46% 74%,#4f7f35 0 1.3px,transparent 1.8px),radial-gradient(circle at 70% 30%,#4f7f35 0 1.2px,transparent 1.7px),radial-gradient(circle at 24% 62%,#4f7f35 0 1.1px,transparent 1.6px)"], ["Pesto Mayo", "Fesleğenli, hafif", "#a3bf58", "radial-gradient(circle at 32% 38%,#4d6b22 0 1.7px,transparent 2.2px),radial-gradient(circle at 64% 56%,#4d6b22 0 1.5px,transparent 2.0px),radial-gradient(circle at 46% 74%,#4d6b22 0 1.3px,transparent 1.8px),radial-gradient(circle at 70% 30%,#4d6b22 0 1.2px,transparent 1.7px),radial-gradient(circle at 24% 62%,#4d6b22 0 1.1px,transparent 1.6px)"], ["Buffalo", "Ekşi-acı klasik", "#d9531e", ""], ["Peri Blaze", "Acılı mayonez, ekstra baharat", "#ee8552", "radial-gradient(circle at 32% 38%,#a3161c 0 1.7px,transparent 2.2px),radial-gradient(circle at 64% 56%,#a3161c 0 1.5px,transparent 2.0px),radial-gradient(circle at 46% 74%,#a3161c 0 1.3px,transparent 1.8px),radial-gradient(circle at 70% 30%,#a3161c 0 1.2px,transparent 1.7px),radial-gradient(circle at 24% 62%,#a3161c 0 1.1px,transparent 1.6px)"], ["BBQ", "İsli ve tatlı", "#6b2f1a", ""], ["Ketçap & Mayonez", "Klasikler, her zaman", "#d0202a", "linear-gradient(90deg,#d0202a 50%,#f6eed6 50%)"]];
   const STAMPS = ["Fiyat / performans","Doyurucu porsiyon","Dışı çıtır, içi sulu","Sıcak servis","Metroya yakın"];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -633,7 +641,7 @@ box-shadow:inset 0 12px 12px -12px rgba(90,8,10,.5),inset 0 -12px 12px -12px rgb
     `<div class="cat"><h3${/chicken/i.test(cat) ? ' lang="en"' : ''}>${esc(cat)}</h3><p class="note">${esc(note)}</p>` +
     items.map(([n, q, d, t]) => `<div class="item"><b>${esc(n)}${t ? `<span class="tag">${esc(t)}</span>` : ''}</b><span class="dots"></span><span class="q">${esc(q)}</span>${d ? `<p>${esc(d)}</p>` : ''}</div>`).join('') +
     '</div>').join('') + '</div>').join('');
-  document.getElementById('jars').innerHTML = SAUCES.map(([n, d]) => `<div class="jar"><i aria-hidden="true"></i><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+  document.getElementById('jars').innerHTML = SAUCES.map(([n, d, c, t]) => `<div class="jar" style="--s:${c}${t.startsWith('linear') ? ';--lid:' + t : ''}"><i aria-hidden="true" style="background:${t ? t + ',' : ''}${c}"></i><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
   document.getElementById('stamps').innerHTML = STAMPS.map((s, i) => `<span class="stamp ink" style="--r:${[-2, 1.5, -1, 2.5, -2.5][i % 5]}deg">${esc(s)}</span>`).join('');
 
   document.getElementById('picks').innerHTML = PICKS.map(([n, d, img, alt]) =>
