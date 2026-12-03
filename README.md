@@ -13,7 +13,7 @@ Tek sayfalık, derleme gerektirmeyen statik site. Cloudflare Pages üzerinden ya
 
 ## Renkler
 
-Krem kâğıt (`#f5ecda`), logo kırmızısı (`#cf1f26`), hardal (`#f2b72c`) ve lacivert mürekkep (`#1d2b45`; yazı `#1b263d`, soluk yazı `#4e5b72`). Kahverengi kullanılmıyor. Değişkenler `index.html` içinde `:root` bölümünde.
+Yalnız marka renkleri: logo kırmızısı (`#cf1f26`) ve koyu tonu (`#7d1016`; yazı, çizgi, gölge), hardal (`#f2b72c`) ve krem kâğıt (`#f5ecda`, `#fbf2e2`). Lacivert, kahverengi ve karanlık mod yok. Değişkenler `index.html` içinde `:root` bölümünde. Kemerdeki çizim de aynı üç renkle çizildi.
 
 ## Sık yapılacak değişiklikler
 
