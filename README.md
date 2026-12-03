@@ -9,7 +9,11 @@ Tek sayfalık, derleme gerektirmeyen statik site. Cloudflare Pages üzerinden ya
 | `index.html` | Sitenin tamamı: tasarım, metinler, menü, çerez onayı, Meta Pixel |
 | `favicon.svg` | Tarayıcı sekmesindeki horoz ikonu |
 | `robots.txt` | Arama motorlarına siteyi taramalarına izin verir |
-| `img/` | Fotoğraflar. `hero`, `smash` ve `g-*` dosyaları Instagram hesabından; `box`, `tenders`, `chicken` Trendyol Yemek menüsünden. `og.jpg` link paylaşılınca görünen önizleme |
+| `img/` | Fotoğraflar. `smash` ve `g-*` dosyaları Instagram hesabından (`hero.jpg` yedekte, şu an kullanılmıyor); `box`, `tenders`, `chicken` Trendyol Yemek menüsünden. `og.jpg` link paylaşılınca görünen önizleme |
+
+## Renkler
+
+Krem kâğıt (`#f5ecda`), logo kırmızısı (`#cf1f26`), hardal (`#f2b72c`) ve lacivert mürekkep (`#1d2b45`; yazı `#1b263d`, soluk yazı `#4e5b72`). Kahverengi kullanılmıyor. Değişkenler `index.html` içinde `:root` bölümünde.
 
 ## Sık yapılacak değişiklikler
 
@@ -25,7 +29,7 @@ Hepsi `index.html` dosyasının en altındaki `<script>` bölümünde:
     gallery: [{ src: 'img/dukkan.jpg', alt: 'Fried Chiko Bakırköy dükkânı' }]
   };
   ```
-  `hero` giriş bölümündeki kemerli vitrinin içine girer. `gallery` doluysa Instagram galerisi kendiliğinden açılır.
+  `hero` boşken giriş bölümündeki kemerli vitrinde çizim görünür (şu an böyle); bir fotoğraf yolu yazılırsa çizimin yerine o girer. `gallery` doluysa Instagram galerisi kendiliğinden açılır.
 - **Meta Pixel:** reklam hesabı açılınca `PIXEL_ID` alanına pixel numarasını yaz. Pixel yalnızca ziyaretçi çerez onayı verirse yüklenir (KVKK). Butonlar şu olayları gönderir:
 
   | Buton | Meta olayı | Not |

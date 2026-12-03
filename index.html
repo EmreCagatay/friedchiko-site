@@ -33,14 +33,14 @@
 /*
 VOICE: Bakırköy Meydan'ın esprili, iştahlı, mahalleli tavukçusu — sokak afişi sesi
 IDEA: eski bir matbaada iki-üç renk basılmış dükkân afişi, yemek listesi ve bilet
-PICTURE: kemerli vitrin çerçevesinde çizgi burger, köşede kırmızı mühürlü horoz
-COLOUR and TYPE: krem kâğıt, logo kırmızısı, hardal, sepya mürekkep; Bebas Neue + Playfair Display + Libre Franklin + Caveat
-LAYOUT: kırmızı afiş hero, hardal bant, kâğıt bölümler, siyah sos bandı, bilet kartlı iletişim
+PICTURE: kemerli vitrinde çizim — güneş ışınları önünde çıtır tavuk burger, kareli sepette tenders, soğan halkası, sos; köşede kırmızı mühürlü horoz
+COLOUR and TYPE: krem kâğıt, logo kırmızısı, hardal, lacivert mürekkep (kahverengi yok); Bebas Neue + Playfair Display + Libre Franklin + Caveat
+LAYOUT: kırmızı afiş hero, hardal bant, kâğıt bölümler, lacivert sos bandı, bilet kartlı iletişim
 */
 :root{color-scheme:light dark;
---red:#cf1f26;--mus:#f2b72c;--sep:#3a281e;--cream:#fbf2e2;--card:#f7eedb;
---paper:light-dark(#f5ecda,#1a130f);--paper2:light-dark(#efe2c8,#241a14);--sheet:light-dark(#fbf5e8,#211812);
---ink:light-dark(#2a1d16,#f3e7d2);--muted:light-dark(#6a5546,#cbb9a3);--rule:light-dark(#3a281e,#d9c7ad);
+--red:#cf1f26;--mus:#f2b72c;--sep:#1d2b45;--cream:#fbf2e2;--card:#f7eedb;
+--paper:light-dark(#f5ecda,#0f1626);--paper2:light-dark(#efe2c8,#172136);--sheet:light-dark(#fbf5e8,#131c2e);
+--ink:light-dark(#1b263d,#f3e7d2);--muted:light-dark(#4e5b72,#b8c2d3);--rule:light-dark(#1d2b45,#c8d1e0);
 --grain:.17;--blend:multiply}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--grain:.08;--blend:screen}}
 :root[data-theme=light]{color-scheme:light}
@@ -48,7 +48,7 @@ LAYOUT: kırmızı afiş hero, hardal bant, kâğıt bölümler, siyah sos band�
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:var(--grain);mix-blend-mode:var(--blend);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:var(--grain);mix-blend-mode:var(--blend);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .16 0 0 0 0 .2 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -66,11 +66,11 @@ h3{margin:0}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--bc)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bc)}
 .btn:focus-visible{outline:3px solid var(--mus);outline-offset:4px}
-.b-mus{background:var(--mus);color:#22170f;--bc:#22170f}
-.b-cream{background:var(--cream);color:#22170f;--bc:#22170f}
+.b-mus{background:var(--mus);color:#131d31;--bc:#131d31}
+.b-cream{background:var(--cream);color:#131d31;--bc:#131d31}
 .b-line{background:transparent;color:var(--cream);--bc:var(--cream)}
-.b-dark{background:#2a1d16;color:var(--card);--bc:#2a1d16}
-.b-out{background:transparent;color:#2a1d16;--bc:#2a1d16}
+.b-dark{background:#1b263d;color:var(--card);--bc:#1b263d}
+.b-out{background:transparent;color:#1b263d;--bc:#1b263d}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--red);color:var(--cream);border-bottom:3px double var(--cream)}
@@ -90,7 +90,7 @@ nav .btn{font-size:20px;min-height:44px;padding:8px 14px;box-shadow:3px 3px 0 va
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,84px) max(5vw,16px) clamp(48px,6vw,92px)}
 .kicker{display:flex;align-items:center;gap:12px;font:21px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--mus)}
 .kicker::before,.kicker::after{content:"";width:56px;border-top:3px double currentColor}
-.hero h1{font:400 clamp(56px,7.6vw,104px)/.92 "Bebas Neue",Impact,sans-serif;margin:18px 0 22px;text-shadow:4px 4px 0 #22170f}
+.hero h1{font:400 clamp(56px,7.6vw,104px)/.92 "Bebas Neue",Impact,sans-serif;margin:18px 0 22px;text-shadow:4px 4px 0 #131d31}
 .hero h1 span{display:block}
 .hero h1 .m{color:var(--mus)}
 .lede{font-size:19px;max-width:36ch;margin:0 0 28px;color:#ffe7dc}
@@ -106,7 +106,7 @@ nav .btn{font-size:20px;min-height:44px;padding:8px 14px;box-shadow:3px 3px 0 va
 @media(max-width:880px){.hero .wrap{grid-template-columns:1fr}.card{max-width:390px;transform:rotate(1.5deg);margin-bottom:12px}}
 
 /* hardal bant */
-.tape{background:var(--mus);color:#22170f;border-block:3px double #22170f;overflow:hidden}
+.tape{background:var(--mus);color:#131d31;border-block:3px double #131d31;overflow:hidden}
 .track{display:flex;width:max-content;animation:roll 34s linear infinite}
 .track span{font:34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;padding:14px 0;white-space:nowrap}
 @keyframes roll{to{transform:translateX(-50%)}}
@@ -165,20 +165,20 @@ nav .btn{font-size:20px;min-height:44px;padding:8px 14px;box-shadow:3px 3px 0 va
 .gal-foot{margin-top:28px}
 @media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* soslar — siyah kâğıda baskı */
-.dark{background:#1f1611;color:#f3e7d2}
+/* soslar — lacivert kâğıda baskı */
+.dark{background:#1a2640;color:#f3e7d2}
 .dark .eyebrow{color:var(--mus)}
 .jars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
-.jar{border:3px double #d9c7ad;border-radius:16px 16px 6px 6px;padding:20px 16px 18px;text-align:center}
+.jar{border:3px double #c8d1e0;border-radius:16px 16px 6px 6px;padding:20px 16px 18px;text-align:center}
 .jar i{display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 12px;border:2px solid #f3e7d2}
 .jar b{display:block;font:700 20px/1.2 "Playfair Display",serif}
-.jar span{display:block;margin-top:6px;font-size:14px;color:#cbb9a3}
+.jar span{display:block;margin-top:6px;font-size:14px;color:#b8c2d3}
 @media(max-width:900px){.jars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* yorumlar */
 .rev .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
 .score{font:400 clamp(120px,15vw,184px)/.85 "Bebas Neue",Impact,sans-serif;margin:0;text-shadow:6px 4px 0 rgba(207,31,38,.75)}
-.stars{font-size:32px;letter-spacing:4px;color:var(--mus);-webkit-text-stroke:1.5px #3a281e}
+.stars{font-size:32px;letter-spacing:4px;color:var(--mus);-webkit-text-stroke:1.5px #1d2b45}
 .rev .wrap>div:first-child p{margin:6px 0 0;font-weight:600}
 .stamps{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px}
 .stamp{font:24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;color:var(--red);border:2.5px solid var(--red);border-radius:6px;padding:9px 14px;transform:rotate(var(--r,-2deg))}
@@ -198,13 +198,13 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
 /* konum — bilet */
 .visit{background:var(--red);color:var(--cream)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.visit h2{font:400 clamp(44px,6.2vw,84px)/.9 "Bebas Neue",Impact,sans-serif;text-shadow:4px 4px 0 #22170f;overflow-wrap:anywhere}
+.visit h2{font:400 clamp(44px,6.2vw,84px)/.9 "Bebas Neue",Impact,sans-serif;text-shadow:4px 4px 0 #131d31;overflow-wrap:anywhere}
 .visit p{color:#ffe7dc;max-width:34ch;font-size:18px}
 .tk{filter:drop-shadow(0 18px 26px rgba(60,10,10,.35))}
-.ticket{background:var(--card);color:#2a1d16;border-radius:10px;padding:28px clamp(22px,3vw,34px) 26px;
+.ticket{background:var(--card);color:#1b263d;border-radius:10px;padding:28px clamp(22px,3vw,34px) 26px;
 -webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
 mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:0 0 24px;padding-bottom:22px;border-bottom:2px dashed #3a281e}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:0 0 24px;padding-bottom:22px;border-bottom:2px dashed #1d2b45}
 .ticket dt{font:21px/1.2 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--red)}
 .ticket dd{margin:0;font-weight:600}
 .ticket .cta{gap:12px}
@@ -212,7 +212,7 @@ mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repea
 @media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
 @media(max-width:460px){.ticket dl{grid-template-columns:1fr;gap:2px}.ticket dd{margin-bottom:10px}}
 
-footer{background:#1f1611;color:#d9c7ad;padding:40px max(5vw,16px) 120px;font-size:15px}
+footer{background:#121b2e;color:#c8d1e0;padding:40px max(5vw,16px) 120px;font-size:15px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .fb{display:flex;align-items:center;gap:14px}
 .fb svg{width:64px;height:64px;flex:none}
@@ -224,7 +224,7 @@ footer a{color:#f3e7d2}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
 .bar .btn{width:100%}
 @media(max-width:860px){.bar{display:flex}}
-.consent{position:fixed;left:12px;right:12px;bottom:84px;z-index:40;max-width:520px;margin:0 auto;background:var(--card);color:#2a1d16;border:3px double #3a281e;border-radius:8px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none}
+.consent{position:fixed;left:12px;right:12px;bottom:84px;z-index:40;max-width:520px;margin:0 auto;background:var(--card);color:#1b263d;border:3px double #1d2b45;border-radius:8px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none}
 .consent p{margin:0 0 12px;font-size:14px}
 .consent .row{display:flex;gap:12px;flex-wrap:wrap}
 .consent .btn{font-size:20px;min-height:44px;padding:8px 16px}
@@ -297,53 +297,68 @@ footer a{color:#f3e7d2}
 
     <figure class="card" style="margin:0">
       <div class="sheet">
-        <svg viewBox="0 0 400 440" role="img" aria-label="Kemerli vitrin içinde çıtır tavuk burger, tenders ve soğan halkası çizimi">
+        <svg viewBox="0 0 400 440" role="img" aria-label="Kemerli vitrin içinde çıtır tavuk burger, kâğıt sepette tenders, soğan halkası ve sos çizimi">
           <defs>
             <clipPath id="archClip"><path d="M52 430V194A148 148 0 0 1 348 194V430Z"/></clipPath>
-            <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.15" fill="#3a281e"/></pattern>
+            <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.15" fill="#1d2b45"/></pattern>
+            <pattern id="ging" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fbf2e2"/><rect width="7" height="14" fill="#cf1f26" opacity=".5"/><rect width="14" height="7" fill="#cf1f26" opacity=".5"/></pattern>
             <g id="tender">
-              <path d="M0 8C6-2 38-6 56 0C68 4 66 16 56 19C40 23 16 23 4 18C-3 15-3 11 0 8Z" fill="#df8a2f" stroke="#3a281e" stroke-width="3"/>
-              <path d="M12 9q3-3 6 0M26 6q3-3 6 0M40 9q3-3 6 0M20 15q3-3 6 0M36 15q3-3 6 0" fill="none" stroke="#3a281e" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M6 -8.1Q9.4 -11.7 12.9 -8.5Q16.3 -12.1 19.7 -8.9Q23.1 -12.5 26.6 -9.3Q30 -12.5 33.4 -9.3Q36.9 -12.5 40.3 -8.9Q43.7 -12.1 47.1 -8.5Q50.6 -11.7 54 -8.1Q63 0 54 8.1Q50.6 11.7 47.1 8.5Q43.7 12.1 40.3 8.9Q36.9 12.5 33.4 9.3Q30 12.5 26.6 9.3Q23.1 12.5 19.7 8.9Q16.3 12.1 12.9 8.5Q9.4 11.7 6 8.1Q-3 0 6 -8.1Z" fill="#df8a2f" stroke="#1d2b45" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M6 -8.1Q9.4 -11.7 12.9 -8.5Q16.3 -12.1 19.7 -8.9Q23.1 -12.5 26.6 -9.3Q30 -12.5 33.4 -9.3Q36.9 -12.5 40.3 -8.9Q43.7 -12.1 47.1 -8.5Q50.6 -11.7 54 -8.1Q63 0 54 8.1Q50.6 11.7 47.1 8.5Q43.7 12.1 40.3 8.9Q36.9 12.5 33.4 9.3Q30 12.5 26.6 9.3Q23.1 12.5 19.7 8.9Q16.3 12.1 12.9 8.5Q9.4 11.7 6 8.1Q-3 0 6 -8.1Z" fill="url(#dots)" opacity=".22"/>
+              <path d="M14-2q3-3 6 0M28 1q3-3 6 0M42-2q3-3 6 0M21 5q3-3 6 0M36 6q3-3 6 0" fill="none" stroke="#1d2b45" stroke-width="2" stroke-linecap="round"/>
             </g>
           </defs>
-          <g fill="none" stroke="#3a281e" stroke-linecap="round">
-            <path d="M52 194H348" stroke-width="4"/>
-            <path d="M150 194A50 50 0 0 1 250 194" stroke-width="4"/>
-            <path d="M243.3 169L328.2 120M225 150.7L274 65.8M200 144V46M175 150.7L126 65.8M156.7 169L71.8 120" stroke-width="3.5"/>
+          <g clip-path="url(#archClip)">
+            <rect x="40" y="40" width="320" height="400" fill="#fbf2e2"/>
+            <path d="M200 300L-130 300L-118.8 214.6ZM200 300L-85.8 135L-33.3 66.7ZM200 300L35 14.2L114.6 -18.8ZM200 300L200 -30L285.4 -18.8ZM200 300L365 14.2L433.3 66.7ZM200 300L485.8 135L518.8 214.6ZM200 300L530 300L518.8 385.4ZM200 300L485.8 465L433.3 533.3ZM200 300L365 585.8L285.4 618.8ZM200 300L200 630L114.6 618.8ZM200 300L35 585.8L-33.3 533.3ZM200 300L-85.8 465L-118.8 385.4Z" fill="#f2b72c" opacity=".34"/>
+            <rect x="40" y="40" width="320" height="170" fill="url(#dots)" opacity=".07"/>
+            <path d="M40 378H360V408H40Z" fill="#f3e7d2"/>
+            <path d="M40 378H360" stroke="#1d2b45" stroke-width="2"/>
+            <rect x="40" y="408" width="320" height="30" fill="#cf1f26"/>
+            <path d="M40 415H360M40 421H360" stroke="#fbf2e2" stroke-width="1.6" opacity=".85"/>
+            <path d="M40 408H360" stroke="#1d2b45" stroke-width="4"/>
+          </g>
+          <path d="M98 141Q98 150 107 150Q98 150 98 159Q98 150 89 150Q98 150 98 141Z" fill="#f2b72c"/><path d="M306 129Q306 136 313 136Q306 136 306 143Q306 136 299 136Q306 136 306 129Z" fill="#f2b72c"/><path d="M82 226Q82 232 88 232Q82 232 82 238Q82 232 76 232Q82 232 82 226Z" fill="#cf1f26"/><path d="M322 220Q322 226 328 226Q322 226 322 232Q322 226 316 226Q322 226 322 220Z" fill="#cf1f26"/><path d="M276 91Q276 96 281 96Q276 96 276 101Q276 96 271 96Q276 96 276 91Z" fill="#cf1f26"/>
+          <g fill="none" stroke="#1d2b45" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M150 204q-9-12 0-24t0-24"/><path d="M272 200q9-12 0-24t0-24"/>
           </g>
           <g id="art">
-            <ellipse cx="108" cy="398" rx="74" ry="19" fill="#fbf2e2" stroke="#3a281e" stroke-width="3"/>
-            <ellipse cx="108" cy="398" rx="54" ry="12" fill="none" stroke="#3a281e" stroke-width="1.4"/>
-            <use href="#tender" transform="translate(62 378) rotate(-14)"/>
-            <use href="#tender" transform="translate(86 388) rotate(7)"/>
-            <ellipse cx="294" cy="398" rx="74" ry="19" fill="#fbf2e2" stroke="#3a281e" stroke-width="3"/>
-            <ellipse cx="294" cy="398" rx="54" ry="12" fill="none" stroke="#3a281e" stroke-width="1.4"/>
+            <ellipse cx="200" cy="388" rx="100" ry="7" fill="#1d2b45" opacity=".18"/>
+            <path d="M116 360H284Q288 382 260 388H140Q112 382 116 360Z" fill="#efb04a" stroke="#1d2b45" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M122 372H278Q272 384 256 386H144Q128 384 122 372Z" fill="url(#dots)" opacity=".45"/>
+            <path d="M106 364Q110 348 122 356Q132 346 144 356Q154 346 166 356Q176 346 188 356Q198 346 210 356Q220 346 232 356Q242 346 254 356Q264 346 276 356Q290 348 294 364Z" fill="#8fb35a" stroke="#1d2b45" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="132" cy="353" rx="15" ry="5.5" fill="#6f9a3e" stroke="#1d2b45" stroke-width="2"/>
+            <ellipse cx="266" cy="354" rx="15" ry="5.5" fill="#6f9a3e" stroke="#1d2b45" stroke-width="2"/>
+            <path d="M304 327Q316.9 330.4 301.7 332.6Q318.7 338 295 338Q299.1 342.7 284.1 342.9Q291.2 350.3 269.6 347.1Q270.3 354.1 252 350.4Q251.6 360.3 232.1 352.7Q223.6 357.2 210.9 353.9Q200 361.3 189.1 353.9Q175.6 358.9 167.9 352.7Q149.2 359.6 148 350.4Q132.8 352.3 130.4 347.1Q108.8 350.3 115.9 342.9Q96.4 343.7 105 338Q79.3 338.3 98.3 332.6Q87.3 330.2 96 327Q79 323.4 98.3 321.4Q88.2 316.9 105 316Q91.9 309.2 115.9 311.1Q115 306 130.4 306.9Q127.9 298.9 148 303.6Q151.4 296.4 167.9 301.3Q173.6 291.3 189.1 300.1Q200 296.1 210.9 300.1Q225.3 293.4 232.1 301.3Q247.8 297.2 252 303.6Q273.4 298.2 269.6 306.9Q285 306 284.1 311.1Q306.3 309.6 295 316Q313.7 316.7 301.7 321.4Q326.2 323.2 304 327Z" fill="#df8a2f" stroke="#1d2b45" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M304 327Q316.9 330.4 301.7 332.6Q318.7 338 295 338Q299.1 342.7 284.1 342.9Q291.2 350.3 269.6 347.1Q270.3 354.1 252 350.4Q251.6 360.3 232.1 352.7Q223.6 357.2 210.9 353.9Q200 361.3 189.1 353.9Q175.6 358.9 167.9 352.7Q149.2 359.6 148 350.4Q132.8 352.3 130.4 347.1Q108.8 350.3 115.9 342.9Q96.4 343.7 105 338Q79.3 338.3 98.3 332.6Q87.3 330.2 96 327Q79 323.4 98.3 321.4Q88.2 316.9 105 316Q91.9 309.2 115.9 311.1Q115 306 130.4 306.9Q127.9 298.9 148 303.6Q151.4 296.4 167.9 301.3Q173.6 291.3 189.1 300.1Q200 296.1 210.9 300.1Q225.3 293.4 232.1 301.3Q247.8 297.2 252 303.6Q273.4 298.2 269.6 306.9Q285 306 284.1 311.1Q306.3 309.6 295 316Q313.7 316.7 301.7 321.4Q326.2 323.2 304 327Z" fill="url(#dots)" opacity=".26"/>
+            <g fill="#c86f1f"><circle cx="128" cy="334" r="3"/><circle cx="160" cy="344" r="2.4"/><circle cx="196" cy="340" r="3"/><circle cx="236" cy="346" r="2.4"/><circle cx="270" cy="336" r="3"/><circle cx="292" cy="326" r="2"/><circle cx="108" cy="322" r="2"/></g>
+            <path d="M118 331l6-3M140 341l5 2M170 333l6-3M186 345l4-2M210 339l6-2M228 331l4 3M248 343l5-3M278 331l5-3" fill="none" stroke="#1d2b45" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M122 300H278L272 312Q268 320 264 312L258 305L252 319Q248 327 244 319L238 307L230 313Q226 319 222 313L214 305L206 323Q202 331 198 323L192 309L184 313Q180 319 176 313L168 305L162 317Q158 325 154 317L148 307L140 311Q136 317 132 311Z" fill="#f7cd4f" stroke="#1d2b45" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M112 300C112 240 150 208 200 208C250 208 288 240 288 300Z" fill="#efb04a" stroke="#1d2b45" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M118 298C120 280 140 272 160 276C180 280 220 280 240 276C260 272 280 280 282 298Z" fill="url(#dots)" opacity=".5"/>
+            <path d="M146 228C166 216 194 214 214 217" fill="none" stroke="#fbf2e2" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+            <g fill="#fbf2e2" stroke="#1d2b45" stroke-width="1.6"><ellipse cx="166" cy="236" rx="5" ry="2.6" transform="rotate(-20 166 236)"/><ellipse cx="196" cy="226" rx="5" ry="2.6" transform="rotate(8 196 226)"/><ellipse cx="228" cy="234" rx="5" ry="2.6" transform="rotate(24 228 234)"/><ellipse cx="184" cy="250" rx="5" ry="2.6" transform="rotate(0 184 250)"/><ellipse cx="214" cy="250" rx="5" ry="2.6" transform="rotate(-12 214 250)"/><ellipse cx="248" cy="250" rx="5" ry="2.6" transform="rotate(30 248 250)"/><ellipse cx="150" cy="256" rx="5" ry="2.6" transform="rotate(-30 150 256)"/></g>
+            <path d="M200 212V156" stroke="#1d2b45" stroke-width="3" stroke-linecap="round"/>
+            <path d="M200 156H256L247 167L256 178H200Z" fill="#cf1f26" stroke="#1d2b45" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="205" y="173" font-family="'Bebas Neue',Impact,sans-serif" font-size="15" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#fbf2e2">CHIKO</text>
+            <g stroke="#cf1f26" stroke-width="4" stroke-linecap="round"><path d="M310 312l14-8M314 326l18-2M308 298l10-12M90 312l-14-8M86 326l-18-2M92 298l-10-12"/></g>
+            <ellipse cx="126" cy="404" rx="62" ry="5" fill="#1d2b45" opacity=".18"/>
+            <use href="#tender" transform="translate(92 368) rotate(-128)"/>
+            <use href="#tender" transform="translate(112 366) rotate(-106)"/>
+            <use href="#tender" transform="translate(134 368) rotate(-84)"/>
+            <path d="M66 404L80 360H174L186 404Z" fill="url(#ging)" stroke="#1d2b45" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M74 360H180" stroke="#1d2b45" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="274" cy="404" rx="44" ry="5" fill="#1d2b45" opacity=".18"/>
             <g fill="none">
-              <ellipse cx="280" cy="388" rx="26" ry="11" stroke="#3a281e" stroke-width="15"/><ellipse cx="280" cy="388" rx="26" ry="11" stroke="#df8a2f" stroke-width="10"/>
-              <ellipse cx="308" cy="380" rx="23" ry="10" stroke="#3a281e" stroke-width="15"/><ellipse cx="308" cy="380" rx="23" ry="10" stroke="#e9a43c" stroke-width="10"/>
+              <ellipse cx="262" cy="392" rx="25" ry="10" stroke="#1d2b45" stroke-width="15"/><ellipse cx="262" cy="392" rx="25" ry="10" stroke="#df8a2f" stroke-width="10"/>
+              <ellipse cx="284" cy="384" rx="23" ry="9.5" stroke="#1d2b45" stroke-width="15"/><ellipse cx="284" cy="384" rx="23" ry="9.5" stroke="#e9a43c" stroke-width="10"/>
+              <ellipse cx="268" cy="372" rx="22" ry="9" stroke="#1d2b45" stroke-width="15"/><ellipse cx="268" cy="372" rx="22" ry="9" stroke="#efb04a" stroke-width="10"/>
             </g>
-            <g transform="translate(0 -14)">
-              <ellipse cx="200" cy="352" rx="104" ry="9" fill="#3a281e" opacity=".18"/>
-              <path d="M118 314H282Q286 340 256 344H144Q114 340 118 314Z" fill="#efb04a" stroke="#3a281e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M124 330H276Q270 342 252 344H148Q130 342 124 330Z" fill="url(#dots)" opacity=".5"/>
-              <path d="M106 290C100 278 112 268 124 272C130 262 146 262 152 270C160 262 176 262 182 270C190 262 206 262 212 270C220 262 236 262 242 270C250 262 266 264 270 272C284 268 298 278 294 290C302 298 294 312 282 310C276 318 262 318 256 312C248 320 232 320 226 312C218 320 202 320 196 312C188 320 172 320 166 312C158 320 142 320 136 312C126 318 112 314 112 306C102 304 98 294 106 290Z" fill="#df8a2f" stroke="#3a281e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M106 290C100 278 112 268 124 272C130 262 146 262 152 270C160 262 176 262 182 270C190 262 206 262 212 270C220 262 236 262 242 270C250 262 266 264 270 272C284 268 298 278 294 290C302 298 294 312 282 310C276 318 262 318 256 312C248 320 232 320 226 312C218 320 202 320 196 312C188 320 172 320 166 312C158 320 142 320 136 312C126 318 112 314 112 306C102 304 98 294 106 290Z" fill="url(#dots)" opacity=".28"/>
-              <path d="M132 302q4-4 8 0M152 308q4-4 8 0M172 302q4-4 8 0M192 308q4-4 8 0M212 302q4-4 8 0M232 308q4-4 8 0M252 302q4-4 8 0M270 306q3-3 6 0" fill="none" stroke="#3a281e" stroke-width="3" stroke-linecap="round"/>
-              <path d="M124 270H276L270 282Q266 290 262 282L256 276L250 290Q246 298 242 290L236 278L228 284Q224 290 220 284L212 276L204 294Q200 302 196 294L190 280L182 284Q178 290 174 284L166 276L160 288Q156 296 152 288L146 278L138 282Q134 288 130 282Z" fill="#f7cd4f" stroke="#3a281e" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M112 266q11-9 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0" fill="none" stroke="#3a281e" stroke-width="4" stroke-linecap="round"/>
-              <path d="M118 262C118 214 154 196 200 196C246 196 282 214 282 262Z" fill="#efb04a" stroke="#3a281e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M122 262C124 247 141 241 160 245C180 249 220 249 240 245C259 241 276 247 278 262Z" fill="url(#dots)" opacity=".55"/>
-              <path d="M150 214C168 204 196 202 214 205" fill="none" stroke="#fbf2e2" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-              <g fill="#fbf2e2" stroke="#3a281e" stroke-width="1.6">
-                <ellipse cx="166" cy="226" rx="5" ry="2.6" transform="rotate(-20 166 226)"/><ellipse cx="196" cy="216" rx="5" ry="2.6" transform="rotate(8 196 216)"/>
-                <ellipse cx="226" cy="224" rx="5" ry="2.6" transform="rotate(24 226 224)"/><ellipse cx="184" cy="238" rx="5" ry="2.6"/>
-                <ellipse cx="214" cy="238" rx="5" ry="2.6" transform="rotate(-12 214 238)"/><ellipse cx="246" cy="236" rx="5" ry="2.6" transform="rotate(30 246 236)"/>
-                <ellipse cx="152" cy="242" rx="5" ry="2.6" transform="rotate(-30 152 242)"/>
-              </g>
-              <g stroke="#cf1f26" stroke-width="4" stroke-linecap="round"><path d="M300 184l14-10M306 198l18-4M296 170l8-14"/></g>
-            </g>
+            <path d="M304 378L308 404H334L338 378Z" fill="#fbf2e2" stroke="#1d2b45" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M307 388H335M308 396H334" stroke="#1d2b45" stroke-width="1.4" opacity=".6"/>
+            <ellipse cx="321" cy="378" rx="17" ry="5" fill="#cf1f26" stroke="#1d2b45" stroke-width="2.5"/>
           </g>
-          <g fill="none" stroke="#3a281e" stroke-linecap="round">
+          <g fill="none" stroke="#1d2b45" stroke-linecap="round">
             <path d="M30 430V190A170 170 0 0 1 370 190V430" stroke-width="5"/>
             <path d="M52 430V194A148 148 0 0 1 348 194V430" stroke-width="3"/>
             <path d="M16 430H384M26 438H374" stroke-width="3.5"/>
@@ -492,7 +507,7 @@ footer a{color:#f3e7d2}
 {
   // Fotoğraflar img/ klasöründe. Yenisi gelince dosyayı koyup yolu burada değiştirmek yeterli.
   const PHOTOS = {
-    hero: 'img/hero.jpg',
+    hero: '', // boşken kemerde çizim görünür; fotoğraf için yolunu yaz (örn. 'img/hero.jpg')
     gallery: [
       { src: 'img/g-dukkan.jpg', alt: 'Fried Chiko Bakırköy dükkânı ve önündeki masalar', pos: '50% 30%' },
       { src: 'img/g-yilbasi.jpg', alt: 'Noel Baba elinde soğan halkalı çıtır tavuk burger', pos: '50% 40%' },
